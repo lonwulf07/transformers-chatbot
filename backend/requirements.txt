@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+transformers
+torch==2.6.0
+pydantic
+peft
+accelerate

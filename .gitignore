@@ -1,0 +1,13 @@
+# Environments
+venv/
+env/
+.env
+
+# Python Caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore downloaded base models / cache
+.huggingface/
+.cache/

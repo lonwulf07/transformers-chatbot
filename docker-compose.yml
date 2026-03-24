@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:    
+      - ADAPTER_PATH=/app/my-tinyllama-adapter
+    volumes:
+      # Mount your trained LoRA adapter directly into the container
+      - ./my-tinyllama-adapter:/app/my-tinyllama-adapter 
+      # Mount the HF cache so you don't redownload the base model every time it restarts
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8501:8501"
+    environment:
+      # Tell the frontend to route traffic to the backend container
+      - API_URL=http://backend:8000/chat
+    depends_on:
+      - backend
+    restart: unless-stopped
